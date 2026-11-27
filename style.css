@@ -915,14 +915,19 @@ body {
 
 .ruleta-pin-central {
   position: absolute;
-  width: 76px;
-  height: 76px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
   background: #160c09;
   border: 4px solid #ffd700;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   z-index: 5;
   box-shadow: 0 0 22px rgba(255, 215, 0, 0.7), inset 0 0 10px rgba(230, 25, 56, 0.5);
 }
@@ -930,9 +935,20 @@ body {
 .ruleta-pin-central span {
   font-family: var(--font-gaming);
   font-weight: 900;
-  font-size: 1.15rem;
   color: #fff;
   text-shadow: 0 0 8px #fff;
+  text-align: center;
+  line-height: 1;
+  display: block;
+}
+
+.ruleta-pin-central .pin-emoji {
+  font-size: 1.25rem;
+}
+
+.ruleta-pin-central .pin-text {
+  font-size: 0.95rem;
+  letter-spacing: 1px;
 }
 
 .ruleta-panel-control {

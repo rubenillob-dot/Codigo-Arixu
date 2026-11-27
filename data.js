@@ -51,8 +51,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Ferdinang",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Ferdinang.webp"
   },
   {
     nombre: "Fernandinho",
