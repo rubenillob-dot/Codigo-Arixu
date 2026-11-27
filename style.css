@@ -2,42 +2,42 @@
    OPERACIÓN: CÓDIGO ARIXU - HOJA DE ESTILOS DEFINITIVA PREMIUM
    ========================================================================== */
 
-/* Variables de Diseño - Tema Morado Twitch Gamer & Descanso Visual */
+/* Variables de Diseño - Tema Navideño Acogedor & Chimenea */
 :root {
-  --bg-main: #0f0e17; /* Violeta oscuro suave Twitch (evita cansancio visual) */
-  --bg-dark: #0a0814;  /* Abismo violeta elegante */
-  --bg-glass: rgba(28, 22, 54, 0.85); /* Tarjetas vidrio morado Twitch */
-  --bg-glass-hover: rgba(45, 36, 85, 0.95);
+  --bg-main: #120b08; /* Madera cálida oscura */
+  --bg-dark: #0b0605; /* Sombra cálida de chimenea */
+  --bg-glass: rgba(20, 12, 10, 0.72); /* Cristal oscuro cálido que deja ver el salón */
+  --bg-glass-hover: rgba(34, 20, 16, 0.84);
   
-  /* Púrpura Twitch Oficial y Neones Llamativos */
-  --twitch-purple: #9146FF; /* Morado Twitch emblemático */
-  --twitch-purple-dark: #772CE8;
-  --twitch-purple-light: #A970FF;
-  --twitch-purple-glow: rgba(145, 70, 255, 0.5);
+  /* Paleta Navideña Cálida */
+  --twitch-purple: #d92638; /* Rojo navideño brillante */
+  --twitch-purple-dark: #a61728;
+  --twitch-purple-light: #ff4d5e;
+  --twitch-purple-glow: rgba(230, 38, 56, 0.5);
 
-  --neon-purple: #9146FF;
-  --neon-purple-glow: rgba(145, 70, 255, 0.5);
-  --neon-cyan: #00f0ff; /* Cían vibrante */
-  --neon-cyan-glow: rgba(0, 240, 255, 0.45);
-  --neon-green: #00ff88; /* Verde esmeralda vivo */
-  --neon-green-glow: rgba(0, 255, 136, 0.45);
-  --neon-orange: #ff6b35; /* Naranja neón */
-  --neon-orange-glow: rgba(255, 107, 53, 0.45);
+  --neon-purple: #e62e45;
+  --neon-purple-glow: rgba(230, 46, 69, 0.5);
+  --neon-cyan: #ffd166; /* Dorado cálido luz navideña */
+  --neon-cyan-glow: rgba(255, 209, 102, 0.45);
+  --neon-green: #2ee58a; /* Verde pino luminoso */
+  --neon-green-glow: rgba(46, 229, 138, 0.45);
+  --neon-orange: #ff8c42; /* Ámbar fuego chimenea */
+  --neon-orange-glow: rgba(255, 140, 66, 0.45);
   --neon-gold: #ffd700; /* Oro radiante */
-  --neon-gold-glow: rgba(255, 215, 0, 0.45);
+  --neon-gold-glow: rgba(255, 215, 0, 0.5);
   
-  --border-cyan: rgba(0, 240, 255, 0.45);
-  --border-purple: rgba(145, 70, 255, 0.45);
-  --border-orange: rgba(255, 107, 53, 0.45);
-  --border-green: rgba(0, 255, 136, 0.45);
+  --border-cyan: rgba(255, 215, 0, 0.45);
+  --border-purple: rgba(255, 195, 110, 0.35);
+  --border-orange: rgba(255, 140, 66, 0.45);
+  --border-green: rgba(46, 229, 138, 0.45);
   
   /* Colores para Zona de Suspendidos */
-  --bg-suspended-card: rgba(26, 16, 38, 0.7);
-  --border-suspended: rgba(255, 107, 53, 0.35);
+  --bg-suspended-card: rgba(24, 14, 12, 0.72);
+  --border-suspended: rgba(255, 140, 66, 0.35);
   
   /* Colores de Texto (Máximo contraste y claridad) */
   --text-main: #ffffff;
-  --text-muted: #c7cbdf;
+  --text-muted: #f0dfd2;
   
   /* Tipografías */
   --font-gaming: 'Orbitron', sans-serif;
@@ -60,7 +60,7 @@ html {
 }
 
 body {
-  background-color: var(--bg-main);
+  background-color: transparent;
   color: var(--text-main);
   font-family: var(--font-text);
   font-size: 1.15rem;
@@ -75,7 +75,7 @@ body {
   padding: 0 20px;
 }
 
-/* --- FONDO ANIMADO TWITCH VIOLETA --- */
+/* --- FONDO NAVIDEÑO: SALÓN ACOGEDOR CON CHIMENEA, CALCETINES Y ÁRBOL --- */
 .stars-bg {
   position: fixed;
   top: 0;
@@ -83,23 +83,11 @@ body {
   width: 100%;
   height: 100%;
   z-index: -3;
-  background-color: var(--bg-main);
-  background-image: radial-gradient(circle at 50% 30%, #5821a8 0%, #0f0e17 80%);
-  background-size: 200% 200%;
-  background-position: center;
-  animation: glowShift 18s ease-in-out infinite alternate;
-}
-
-@keyframes glowShift {
-  0% {
-    background-position: 40% 40%;
-  }
-  55% {
-    background-position: 60% 60%;
-  }
-  100% {
-    background-position: 50% 50%;
-  }
+  background-color: #120b08;
+  background-image: url('assets/fondo-navidad.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
 
 .space-nebula {
@@ -109,8 +97,9 @@ body {
   width: 100%;
   height: 100%;
   z-index: -2;
-  background: radial-gradient(circle at 80% 20%, rgba(145, 70, 255, 0.2) 0%, transparent 50%),
-              radial-gradient(circle at 20% 80%, rgba(0, 240, 255, 0.18) 0%, transparent 50%);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(12, 8, 6, 0.22) 0%, rgba(10, 6, 5, 0.58) 100%),
+    linear-gradient(to bottom, rgba(10, 6, 5, 0.42) 0%, rgba(10, 6, 5, 0.22) 45%, rgba(10, 6, 5, 0.65) 100%);
   pointer-events: none;
 }
 
@@ -128,23 +117,23 @@ body {
 .space-bubble {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.25;
+  filter: blur(95px);
+  opacity: 0.16;
 }
 
 .sp-1 {
   width: 480px;
   height: 480px;
-  background: var(--twitch-purple);
-  top: -5%;
-  left: -10%;
+  background: #ff8c32;
+  top: 25%;
+  left: 15%;
   animation: floatSpace 15s infinite alternate;
 }
 
 .sp-2 {
   width: 520px;
   height: 520px;
-  background: var(--neon-cyan);
+  background: #ffd166;
   bottom: -10%;
   right: -5%;
   animation: floatSpace 20s infinite alternate-reverse;
@@ -153,9 +142,9 @@ body {
 .sp-3 {
   width: 380px;
   height: 380px;
-  background: var(--twitch-purple-dark);
-  top: 45%;
-  left: 40%;
+  background: #e62e45;
+  top: 10%;
+  right: 15%;
   animation: floatSpace 18s infinite alternate;
 }
 
@@ -177,8 +166,8 @@ body {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 150px;
-  background: linear-gradient(to top, var(--bg-dark), transparent);
+  height: 120px;
+  background: linear-gradient(to top, rgba(12, 7, 5, 0.45), transparent);
   pointer-events: none;
 }
 
@@ -223,7 +212,7 @@ body {
 }
 
 .twitch-badge {
-  background: linear-gradient(135deg, #9146FF 0%, #772CE8 100%);
+  background: linear-gradient(135deg, #c91d38 0%, #8f1125 100%);
   color: white;
   font-family: var(--font-gaming);
   font-weight: 700;
@@ -236,7 +225,7 @@ body {
   align-items: center;
   gap: 8px;
   margin-bottom: 18px;
-  box-shadow: 0 0 20px rgba(145, 70, 255, 0.65);
+  box-shadow: 0 0 20px rgba(217, 38, 56, 0.55);
 }
 
 .live-dot {
@@ -259,12 +248,12 @@ body {
   font-size: 2.9rem;
   font-weight: 900;
   letter-spacing: 2px;
-  text-shadow: 0 0 25px rgba(145, 70, 255, 0.5);
+  text-shadow: 0 0 25px rgba(255, 195, 100, 0.5);
 }
 
 .brand h1 span {
-  color: #A970FF;
-  text-shadow: 0 0 25px rgba(169, 112, 255, 0.8);
+  color: #ffd166;
+  text-shadow: 0 0 25px rgba(255, 209, 102, 0.8);
 }
 
 .hero-title {
@@ -277,10 +266,10 @@ body {
 }
 
 .highlight-text {
-  background: linear-gradient(90deg, #A970FF, #00f0ff);
+  background: linear-gradient(90deg, #ff4d5e, #ffd700, #2ee58a);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 15px rgba(145, 70, 255, 0.4));
+  filter: drop-shadow(0 0 15px rgba(255, 200, 90, 0.45));
 }
 
 .hero-subtitle {
@@ -288,17 +277,17 @@ body {
   font-size: 1.25rem;
   max-width: 750px;
   margin: 0 auto 40px auto;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .code-badge {
-  background: linear-gradient(135deg, #9146FF, #00f0ff);
+  background: linear-gradient(135deg, #e61938, #ff9f1c);
   color: #ffffff;
   font-family: var(--font-gaming);
   font-weight: 900;
   padding: 4px 16px;
   border-radius: 6px;
-  box-shadow: 0 0 20px rgba(145, 70, 255, 0.6);
+  box-shadow: 0 0 20px rgba(230, 25, 56, 0.6);
   display: inline-block;
 }
 
@@ -309,7 +298,7 @@ body {
   100% { background-position: 0% 50%; }
 }
 
-/* Botones Morados Twitch Gamer */
+/* Botones Navideños */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -336,27 +325,27 @@ body {
 
 .btn-primary {
   color: #ffffff;
-  background: linear-gradient(135deg, #9146FF 0%, #772CE8 100%) !important;
-  box-shadow: 0 6px 25px rgba(145, 70, 255, 0.55);
+  background: linear-gradient(135deg, #d92638 0%, #a61728 100%) !important;
+  box-shadow: 0 6px 25px rgba(217, 38, 56, 0.55);
 }
 
 .btn-primary:hover {
   transform: translateY(-4px);
-  box-shadow: 0 0 35px rgba(145, 70, 255, 0.85);
-  background: linear-gradient(135deg, #772CE8 0%, #9146FF 100%) !important;
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.65);
+  background: linear-gradient(135deg, #e62e45 0%, #c91d38 100%) !important;
 }
 
 .btn-secondary {
   color: #ffffff;
-  background: linear-gradient(135deg, #251648 0%, #150e2a 100%) !important;
-  border: 1px solid rgba(145, 70, 255, 0.5) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, rgba(38, 22, 16, 0.92) 0%, rgba(20, 12, 10, 0.92) 100%) !important;
+  border: 1px solid rgba(255, 209, 102, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
 .btn-secondary:hover {
-  background: rgba(145, 70, 255, 0.25) !important;
-  border-color: #A970FF !important;
-  box-shadow: 0 0 30px rgba(145, 70, 255, 0.6);
+  background: rgba(255, 209, 102, 0.2) !important;
+  border-color: #ffd700 !important;
+  box-shadow: 0 0 30px rgba(255, 209, 102, 0.5);
   transform: translateY(-4px);
 }
 
@@ -414,7 +403,7 @@ body {
 .step-card:hover {
   transform: translateY(-6px);
   border-color: var(--neon-cyan);
-  box-shadow: 0 15px 35px rgba(157, 78, 221, 0.25);
+  box-shadow: 0 15px 35px rgba(255, 195, 100, 0.25);
 }
 
 .step-card::before {
@@ -535,13 +524,13 @@ body {
 }
 
 .dashboard-card {
-  background: rgba(22, 16, 48, 0.85);
+  background: rgba(20, 12, 10, 0.74);
   border: 1px solid var(--border-purple);
   border-radius: 20px;
-  padding: 40px;
+  padding: 40px 40px 58px 40px;
   margin-bottom: 60px;
-  backdrop-filter: blur(16px) saturate(180%);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(145, 70, 255, 0.15);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 165, 70, 0.14);
   position: relative;
 }
 
@@ -566,23 +555,28 @@ body {
   text-shadow: 0 0 15px var(--neon-green-glow);
 }
 
-/* Gran Barra de Progreso Horizontal Verde */
+/* Gran Barra de Progreso Horizontal Bastón de Navidad */
 .progress-bar-wrap {
   width: 100%;
-  height: 30px;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 15px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   position: relative;
+}
+
+.progress-bar-wrap.candy-cane-wrap {
+  width: calc(100% - 42px);
+  overflow: visible;
 }
 
 .progress-bar-inner {
   height: 100%;
   width: 0%; /* JS */
-  background: linear-gradient(90deg, #00ff88, #00d8ff);
-  box-shadow: 0 0 25px var(--neon-green-glow);
-  border-radius: 15px;
+  background: linear-gradient(90deg, #e61938, #ffffff);
+  box-shadow: 0 0 22px rgba(230, 25, 56, 0.55);
+  border-radius: 12px 0 0 12px;
   transition: width 1.5s cubic-bezier(0.1, 0.9, 0.2, 1);
   position: relative;
 }
@@ -594,14 +588,16 @@ body {
   left: 0;
   bottom: 0;
   right: 0;
+  border-radius: 12px 0 0 12px;
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.35) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   animation: shine-bar 2.5s infinite;
   background-size: 200% 100%;
+  pointer-events: none;
 }
 
 @keyframes shine-bar {
@@ -622,7 +618,7 @@ body {
 }
 
 .vip-badge-title {
-  background: #110b29;
+  background: rgba(24, 14, 10, 0.9);
   border: 1px solid #ffd700;
   border-radius: 6px;
   color: #ffd700;
@@ -823,15 +819,15 @@ body {
   text-shadow: 0 0 12px var(--neon-cyan);
 }
 
-/* --- RULETA DE LA FORTUNA GAMER UI/UX (TEMA TWITCH MORADO) --- */
+/* --- RULETA DE LA FORTUNA GAMER UI/UX (TEMA NAVIDEÑO) --- */
 .ruleta-seccion-container {
-  background: rgba(22, 16, 48, 0.85);
-  border: 1px solid rgba(145, 70, 255, 0.35);
+  background: rgba(20, 12, 10, 0.74);
+  border: 1px solid rgba(255, 200, 110, 0.35);
   border-radius: 24px;
   padding: 40px;
   margin-top: 50px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(145, 70, 255, 0.1);
-  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(255, 160, 60, 0.08);
+  backdrop-filter: blur(18px);
   position: relative;
   overflow: hidden;
 }
@@ -843,7 +839,7 @@ body {
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #9146FF, var(--neon-cyan), transparent);
+  background: linear-gradient(90deg, transparent, #e61938, #ffd700, #2ee58a, transparent);
 }
 
 .ruleta-titulo-cabecera {
@@ -861,12 +857,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 15px;
-  text-shadow: 0 0 18px rgba(145, 70, 255, 0.5);
+  text-shadow: 0 0 18px rgba(255, 200, 90, 0.5);
 }
 
 .ruleta-titulo-cabecera h3 i {
-  color: #A970FF;
-  text-shadow: 0 0 15px rgba(169, 112, 255, 0.8);
+  color: #ffd166;
+  text-shadow: 0 0 15px rgba(255, 209, 102, 0.8);
 }
 
 .ruleta-titulo-cabecera p {
@@ -891,9 +887,9 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(18, 12, 40, 0.85);
-  border: 4px double rgba(145, 70, 255, 0.45);
-  box-shadow: 0 0 45px rgba(145, 70, 255, 0.35), inset 0 0 30px rgba(145, 70, 255, 0.2);
+  background: rgba(18, 11, 9, 0.85);
+  border: 4px double rgba(255, 215, 0, 0.55);
+  box-shadow: 0 0 45px rgba(230, 25, 56, 0.3), inset 0 0 30px rgba(255, 215, 0, 0.15);
   padding: 8px;
 }
 
@@ -912,9 +908,9 @@ body {
   height: 0;
   border-left: 18px solid transparent;
   border-right: 18px solid transparent;
-  border-top: 28px solid #9146FF; /* Morado Twitch */
+  border-top: 28px solid #e61938;
   z-index: 10;
-  filter: drop-shadow(0 0 12px rgba(145, 70, 255, 0.95));
+  filter: drop-shadow(0 0 12px rgba(230, 25, 56, 0.95));
 }
 
 .ruleta-pin-central {
@@ -922,13 +918,13 @@ body {
   width: 76px;
   height: 76px;
   border-radius: 50%;
-  background: #0f0e17;
-  border: 4px solid #9146FF;
+  background: #160c09;
+  border: 4px solid #ffd700;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
-  box-shadow: 0 0 22px rgba(145, 70, 255, 0.7), inset 0 0 10px rgba(145, 70, 255, 0.5);
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.7), inset 0 0 10px rgba(230, 25, 56, 0.5);
 }
 
 .ruleta-pin-central span {
@@ -945,10 +941,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 25px;
-  background: rgba(14, 9, 32, 0.75);
+  background: rgba(16, 10, 8, 0.75);
   padding: 35px;
   border-radius: 20px;
-  border: 1px solid rgba(145, 70, 255, 0.25);
+  border: 1px solid rgba(255, 200, 110, 0.28);
   align-items: center;
 }
 
@@ -957,8 +953,8 @@ body {
   text-align: center;
   padding: 25px 20px;
   border-radius: 14px;
-  background: rgba(24, 16, 52, 0.7);
-  border: 1px solid rgba(145, 70, 255, 0.25);
+  background: rgba(26, 16, 12, 0.75);
+  border: 1px solid rgba(255, 200, 110, 0.28);
   position: relative;
   transition: all 0.4s ease;
 }
@@ -982,8 +978,8 @@ body {
 
 .ruleta-resultado-box.activo {
   border-color: var(--neon-green);
-  box-shadow: 0 0 25px rgba(0, 255, 136, 0.25);
-  background: rgba(0, 255, 136, 0.05);
+  box-shadow: 0 0 25px rgba(46, 229, 138, 0.25);
+  background: rgba(46, 229, 138, 0.06);
 }
 
 .ruleta-resultado-box.activo .resultado-nombre {
@@ -1001,8 +997,8 @@ body {
   text-align: center;
   padding: 15px;
   border-radius: 10px;
-  background: rgba(24, 16, 52, 0.6);
-  border: 1px dashed rgba(145, 70, 255, 0.3);
+  background: rgba(26, 16, 12, 0.68);
+  border: 1px dashed rgba(255, 200, 110, 0.35);
   margin-top: -10px;
 }
 
@@ -1018,8 +1014,8 @@ body {
   font-family: var(--font-gaming);
   font-size: 1.5rem;
   font-weight: 700;
-  color: #A970FF;
-  text-shadow: 0 0 10px rgba(169, 112, 255, 0.8);
+  color: #ffd166;
+  text-shadow: 0 0 10px rgba(255, 209, 102, 0.75);
 }
 
 /* --- EXTRACTOR DE NOMBRES --- */
@@ -1036,8 +1032,8 @@ body {
   font-size: 0.85rem;
   font-weight: 700;
   color: #fff;
-  background: rgba(35, 22, 75, 0.75);
-  border: 1px solid rgba(145, 70, 255, 0.5);
+  background: rgba(42, 20, 16, 0.8);
+  border: 1px solid rgba(255, 200, 110, 0.5);
   padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
@@ -1045,21 +1041,21 @@ body {
   align-items: center;
   gap: 6px;
   transition: var(--transition-fast);
-  box-shadow: 0 0 10px rgba(145, 70, 255, 0.15);
+  box-shadow: 0 0 10px rgba(255, 180, 90, 0.15);
 }
 
 .btn-extractor-neon:hover {
-  background: rgba(145, 70, 255, 0.35);
-  box-shadow: 0 0 20px rgba(145, 70, 255, 0.5);
-  border-color: #A970FF;
+  background: rgba(230, 25, 56, 0.35);
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.45);
+  border-color: #ffd166;
 }
 
 .input-extractor-neon {
   font-family: var(--font-text);
   font-size: 0.95rem;
   color: #fff;
-  background: rgba(15, 10, 32, 0.8);
-  border: 1px solid rgba(145, 70, 255, 0.3);
+  background: rgba(16, 10, 8, 0.82);
+  border: 1px solid rgba(255, 200, 110, 0.32);
   border-radius: 8px;
   padding: 8px 12px;
   width: 250px;
@@ -1069,8 +1065,8 @@ body {
 }
 
 .input-extractor-neon:focus {
-  border-color: #A970FF;
-  box-shadow: 0 0 12px rgba(145, 70, 255, 0.4), inset 0 0 8px rgba(0, 0, 0, 0.5);
+  border-color: #ffd166;
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.4), inset 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
 /* --- INYECTOR DE NOMBRES RULETA --- */
@@ -1088,8 +1084,8 @@ body {
   font-family: var(--font-text);
   font-size: 0.95rem;
   color: #fff;
-  background: rgba(15, 10, 32, 0.8);
-  border: 1px solid rgba(145, 70, 255, 0.3);
+  background: rgba(16, 10, 8, 0.82);
+  border: 1px solid rgba(255, 200, 110, 0.32);
   border-radius: 10px;
   padding: 12px;
   outline: none;
@@ -1099,8 +1095,8 @@ body {
 }
 
 .textarea-inyector-neon:focus {
-  border-color: #9146FF;
-  box-shadow: 0 0 15px rgba(145, 70, 255, 0.4), inset 0 0 8px rgba(0, 0, 0, 0.5);
+  border-color: #ffd166;
+  box-shadow: 0 0 15px rgba(255, 209, 102, 0.4), inset 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
 .btn-cargar-neon {
@@ -1108,8 +1104,8 @@ body {
   font-size: 0.95rem;
   font-weight: 700;
   color: #fff;
-  background: rgba(35, 22, 75, 0.75);
-  border: 1px solid rgba(145, 70, 255, 0.5);
+  background: rgba(42, 20, 16, 0.8);
+  border: 1px solid rgba(255, 200, 110, 0.5);
   padding: 10px 20px;
   border-radius: 8px;
   cursor: pointer;
@@ -1118,13 +1114,13 @@ body {
   justify-content: center;
   gap: 8px;
   transition: var(--transition-fast);
-  box-shadow: 0 0 10px rgba(145, 70, 255, 0.15);
+  box-shadow: 0 0 10px rgba(255, 180, 90, 0.15);
 }
 
 .btn-cargar-neon:hover {
-  background: rgba(145, 70, 255, 0.35);
-  box-shadow: 0 0 20px rgba(145, 70, 255, 0.5);
-  border-color: #A970FF;
+  background: rgba(230, 25, 56, 0.35);
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.45);
+  border-color: #ffd166;
 }
 
 .btn-girar-ruleta-gamer {
@@ -1133,12 +1129,12 @@ body {
   font-size: 1.35rem;
   font-weight: 900;
   color: #fff;
-  background: linear-gradient(135deg, #9146FF, #772CE8, #00f0ff);
+  background: linear-gradient(135deg, #e61938, #b8142b, #2ee58a);
   border: none;
   border-radius: 12px;
   padding: 18px 30px;
   cursor: pointer;
-  box-shadow: 0 0 25px rgba(145, 70, 255, 0.55);
+  box-shadow: 0 0 25px rgba(230, 25, 56, 0.55);
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   display: flex;
   align-items: center;
@@ -1148,8 +1144,8 @@ body {
 
 .btn-girar-ruleta-gamer:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 35px rgba(145, 70, 255, 0.85);
-  background: linear-gradient(135deg, #772CE8, #9146FF, #00f0ff);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.75);
+  background: linear-gradient(135deg, #ff2a4b, #e61938, #ffd166);
 }
 
 .btn-girar-ruleta-gamer:active {
@@ -1197,9 +1193,9 @@ body {
   transform: translateX(-50%);
   width: 400px;
   height: 200px;
-  background: var(--neon-purple);
+  background: #ff9f1c;
   filter: blur(140px);
-  opacity: 0.12;
+  opacity: 0.14;
   pointer-events: none;
   transition: var(--transition-normal);
 }
@@ -1210,23 +1206,27 @@ body {
 }
 
 .rewards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
+  justify-content: center;
   gap: 30px;
+  flex-wrap: wrap;
   margin-bottom: 50px;
 }
 
 /* Tarjeta Recompensa */
 .reward-card {
-  background: rgba(24, 17, 52, 0.85);
+  width: 100%;
+  max-width: 420px;
+  flex: 1 1 300px;
+  background: rgba(20, 12, 10, 0.78);
   border: 1px solid var(--border-purple);
   border-radius: 18px;
   padding: 45px 30px;
   text-align: center;
   position: relative;
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
   transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(145, 70, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 180, 80, 0.12);
 }
 
 /* Bloqueado por Defecto */
@@ -1337,7 +1337,7 @@ body {
   top: -12px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(157, 78, 221, 0.15);
+  background: rgba(230, 25, 56, 0.22);
   border: 1px solid var(--border-purple);
   color: var(--neon-cyan);
   font-family: var(--font-gaming);
@@ -1361,7 +1361,7 @@ body {
   width: 110px;
   height: 110px;
   margin: 15px auto 25px auto;
-  background: linear-gradient(135deg, rgba(157, 78, 221, 0.08), rgba(0, 240, 255, 0.08));
+  background: linear-gradient(135deg, rgba(230, 25, 56, 0.12), rgba(255, 209, 102, 0.12));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1437,7 +1437,7 @@ body {
 
 /* Caja de Estado de Recompensas */
 .rewards-status-card {
-  background: rgba(12, 6, 26, 0.6);
+  background: rgba(20, 12, 10, 0.72);
   border: 1px solid var(--border-purple);
   border-radius: 14px;
   padding: 22px 35px;
@@ -1447,22 +1447,22 @@ body {
   font-family: var(--font-gaming);
   font-size: 1.15rem;
   letter-spacing: 0.5px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
   transition: var(--transition-normal);
 }
 
 .rewards-section.unlocked .rewards-status-card {
   border-color: var(--neon-gold);
-  background: rgba(40, 30, 10, 0.5);
+  background: rgba(40, 30, 10, 0.6);
   box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
 }
 
 .status-announcement-box {
   margin-top: 15px;
   padding: 18px 22px;
-  background: rgba(145, 70, 255, 0.12);
-  border: 1px dashed rgba(145, 70, 255, 0.45);
+  background: rgba(230, 25, 56, 0.12);
+  border: 1px dashed rgba(255, 200, 110, 0.45);
   border-radius: 12px;
   font-family: var(--font-main, 'Rajdhani', sans-serif);
   font-size: 1.05rem;
@@ -1470,11 +1470,11 @@ body {
   color: var(--text-main);
   text-align: center;
   font-weight: 600;
-  box-shadow: inset 0 0 15px rgba(145, 70, 255, 0.1);
+  box-shadow: inset 0 0 15px rgba(255, 180, 90, 0.1);
 }
 
 .status-highlight {
-  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  background: linear-gradient(90deg, #ffd166, #ff4d5e);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 800;
@@ -1502,7 +1502,7 @@ body {
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(4, 2, 10, 0.97);
+  background-color: rgba(10, 6, 5, 0.96);
   backdrop-filter: blur(12px);
   align-items: center;
   justify-content: center;
@@ -1513,7 +1513,7 @@ body {
   position: absolute;
   top: 20px;
   left: 20px;
-  background: rgba(20, 10, 45, 0.65);
+  background: rgba(28, 16, 12, 0.78);
   border: 1px solid var(--border-cyan);
   backdrop-filter: blur(10px) saturate(140%);
   color: var(--text-main);
@@ -1533,7 +1533,7 @@ body {
 }
 
 .modal-close:hover {
-  background: rgba(0, 240, 255, 0.2);
+  background: rgba(255, 209, 102, 0.2);
   border-color: var(--neon-cyan);
   color: var(--neon-cyan);
   box-shadow: 0 0 15px var(--neon-cyan-glow);
@@ -1554,7 +1554,7 @@ body {
   max-height: 75vh;
   border-radius: 10px;
   border: 2px solid var(--neon-cyan);
-  box-shadow: 0 0 35px rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 35px rgba(255, 209, 102, 0.4);
   animation: modalZoom 0.35s ease-out;
   cursor: pointer;
 }
@@ -1576,12 +1576,13 @@ body {
 
 /* --- FOOTER --- */
 .main-footer {
-  background: #030107;
+  background: rgba(10, 6, 5, 0.85);
   padding: 50px 0;
   text-align: center;
-  border-top: 1px solid rgba(157, 78, 221, 0.15);
+  border-top: 1px solid rgba(255, 200, 110, 0.22);
   margin-top: 80px;
   position: relative;
+  backdrop-filter: blur(10px);
 }
 
 .main-footer p {
@@ -1733,5 +1734,388 @@ body {
 #rewards-title:hover {
   animation: glitch-anim 0.3s steps(2) infinite;
   display: inline-block;
+}
+
+/* ==========================================================================
+   DECORACIÓN NAVIDEÑA GAMER (NIEVE, LUCES, ESCARCHA Y ADORNOS)
+   ========================================================================== */
+
+/* Canvas de Nieve */
+#snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Botón flotante para activar/pausar nieve */
+.xmas-snow-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10000;
+  font-family: var(--font-gaming);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e8f8ff;
+  background: rgba(18, 28, 48, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: var(--transition-fast);
+}
+
+.xmas-snow-toggle:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.55);
+}
+
+.xmas-snow-toggle.snow-paused {
+  opacity: 0.65;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+
+/* Guirnalda Superior de Luces Navideñas */
+.xmas-lights-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  z-index: 9997;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-wire {
+  position: absolute;
+  top: -12px;
+  left: -2%;
+  width: 104%;
+  height: 24px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+
+.xmas-bulbs {
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0 8px;
+  margin: 0;
+}
+
+.xmas-bulb {
+  position: relative;
+  width: 12px;
+  height: 20px;
+  border-radius: 50% 50% 55% 55%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.xmas-bulb::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 6px;
+  background: #232738;
+  border-radius: 2px;
+}
+
+.bulb-red {
+  background: #ff3355;
+  box-shadow: 0 0 12px #ff3355, 0 0 24px rgba(255, 51, 85, 0.7);
+  animation: xmasTwinkleA 1.6s infinite alternate;
+}
+
+.bulb-green {
+  background: #00ff88;
+  box-shadow: 0 0 12px #00ff88, 0 0 24px rgba(0, 255, 136, 0.7);
+  animation: xmasTwinkleB 1.8s infinite alternate;
+}
+
+.bulb-gold {
+  background: #ffd700;
+  box-shadow: 0 0 12px #ffd700, 0 0 24px rgba(255, 215, 0, 0.7);
+  animation: xmasTwinkleA 1.4s infinite alternate-reverse;
+}
+
+.bulb-cyan {
+  background: #00f0ff;
+  box-shadow: 0 0 12px #00f0ff, 0 0 24px rgba(0, 240, 255, 0.7);
+  animation: xmasTwinkleB 2s infinite alternate-reverse;
+}
+
+.bulb-purple {
+  background: #a970ff;
+  box-shadow: 0 0 12px #a970ff, 0 0 24px rgba(169, 112, 255, 0.7);
+  animation: xmasTwinkleA 1.9s infinite alternate;
+}
+
+@keyframes xmasTwinkleA {
+  0% { opacity: 0.4; filter: brightness(0.7); transform: scale(0.95); }
+  100% { opacity: 1; filter: brightness(1.3); transform: scale(1.08); }
+}
+
+@keyframes xmasTwinkleB {
+  0% { opacity: 1; filter: brightness(1.25); transform: scale(1.06); }
+  100% { opacity: 0.38; filter: brightness(0.68); transform: scale(0.94); }
+}
+
+/* Trineo de Santa cruzando el cielo */
+.xmas-sleigh-track {
+  position: fixed;
+  top: 52px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.xmas-sleigh {
+  position: absolute;
+  left: -260px;
+  font-size: 1.55rem;
+  opacity: 0.75;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.65));
+  white-space: nowrap;
+  animation: sleighFly 26s linear infinite;
+}
+
+@keyframes sleighFly {
+  0% {
+    transform: translateX(0) translateY(6px);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(55vw) translateY(-8px);
+    opacity: 0.85;
+  }
+  94% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(calc(100vw + 320px)) translateY(4px);
+    opacity: 0;
+  }
+}
+
+/* Badges y Gorro de Papá Noel en el Hero */
+.brand-badges-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.brand-badges-row .twitch-badge {
+  margin-bottom: 0;
+}
+
+.xmas-season-pill {
+  background: linear-gradient(135deg, rgba(230, 46, 77, 0.9), rgba(0, 175, 100, 0.9));
+  border: 1px solid rgba(255, 215, 0, 0.65);
+  color: #ffffff;
+  font-family: var(--font-gaming);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 6px 15px;
+  border-radius: 6px;
+  box-shadow: 0 0 18px rgba(255, 51, 85, 0.45), 0 0 12px rgba(0, 255, 136, 0.3);
+  animation: xmasPillGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes xmasPillGlow {
+  0% { box-shadow: 0 0 14px rgba(255, 51, 85, 0.45); }
+  100% { box-shadow: 0 0 24px rgba(255, 215, 0, 0.65); }
+}
+
+.arixu-xmas-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.santa-hat-svg {
+  position: absolute;
+  top: -32px;
+  right: -18px;
+  width: 54px;
+  height: 44px;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  animation: hatBob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes hatBob {
+  0% { transform: rotate(14deg) translateY(0); }
+  100% { transform: rotate(20deg) translateY(-3px); }
+}
+
+/* Símbolos flotantes navideños extra */
+.sym-tree {
+  top: 18%;
+  right: 22%;
+  animation: floatSymbol 7.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.45));
+}
+
+.sym-gift {
+  bottom: 20%;
+  right: 10%;
+  animation: floatSymbol 6.5s ease-in-out infinite alternate-reverse;
+  filter: drop-shadow(0 0 15px rgba(255, 51, 85, 0.5));
+}
+
+.sym-snowflake {
+  top: 42%;
+  left: 6%;
+  animation: spinFloatSnow 11s linear infinite;
+  filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.7));
+}
+
+.sym-snowman {
+  bottom: 18%;
+  left: 20%;
+  animation: floatSymbol 8.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.55));
+}
+
+@keyframes spinFloatSnow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+  100% { transform: translateY(0px) rotate(360deg); }
+}
+
+.xmas-btn-primary {
+  background: linear-gradient(135deg, #d91e36 0%, #e85d04 50%, #198754 100%) !important;
+  background-size: 200% 200% !important;
+  animation: rgb-rainbow 5s ease infinite;
+  box-shadow: 0 6px 26px rgba(217, 30, 54, 0.5), 0 0 20px rgba(255, 200, 90, 0.4) !important;
+}
+
+/* Efecto de Escarcha y Adornos en Tarjetas */
+.xmas-frost-card {
+  border-top: 2px solid rgba(255, 235, 210, 0.65) !important;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.52), inset 0 6px 18px rgba(255, 220, 180, 0.1) !important;
+}
+
+.xmas-corner-ornament {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.5rem;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Barra de progreso estilo Bastón de Caramelo Navideño (Rojo y Blanco + Gancho) */
+.xmas-progress-bar {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.22) 100%),
+    repeating-linear-gradient(
+      -45deg,
+      #ffffff 0px,
+      #ffffff 12px,
+      #e61938 12px,
+      #e61938 24px
+    ) !important;
+  background-size: 100% 100%, 33.94px 33.94px !important;
+  animation: candyCaneMove 1.8s linear infinite;
+  box-shadow: 0 0 22px rgba(230, 25, 56, 0.65), 0 0 10px rgba(255, 255, 255, 0.45) !important;
+}
+
+@keyframes candyCaneMove {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 0, 33.94px 0; }
+}
+
+.candy-cane-hook-svg {
+  position: absolute;
+  left: calc(100% - 2px);
+  top: -1px;
+  width: 70px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 0 10px rgba(230, 25, 56, 0.65)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* Aro festivo en la Ruleta */
+.xmas-wheel-ring {
+  border: 4px dashed rgba(255, 215, 0, 0.65) !important;
+  box-shadow: 0 0 40px rgba(46, 229, 138, 0.25), 0 0 28px rgba(230, 25, 56, 0.35), inset 0 0 30px rgba(255, 200, 100, 0.2) !important;
+}
+
+/* Detalle en tarjetas de regalo */
+.xmas-gift-card::after {
+  content: '❄️';
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  font-size: 1.1rem;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Saludo navideño en footer */
+.xmas-footer-greeting {
+  font-family: var(--font-gaming);
+  font-size: 1.05rem !important;
+  font-weight: 700;
+  color: #fff3dc !important;
+  text-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
+  margin-bottom: 14px !important;
+}
+
+@media (max-width: 768px) {
+  .xmas-bulb:nth-child(even) {
+    display: none;
+  }
+
+  .santa-hat-svg {
+    width: 40px;
+    height: 34px;
+    top: -24px;
+    right: -12px;
+  }
+
+  .sym-tree,
+  .sym-gift,
+  .sym-snowman {
+    display: none;
+  }
+
+  .xmas-snow-toggle {
+    bottom: 14px;
+    right: 14px;
+    padding: 7px 12px;
+    font-size: 0.72rem;
+  }
 }
 

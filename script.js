@@ -123,9 +123,132 @@ function startApp() {
 
   // --- INICIALIZACIÓN ---
   initApp();
+  initSnow();
 
   function initApp() {
     renderApp();
+  }
+
+  // --- MOTOR DE NIEVE NAVIDEÑA EN CANVAS ---
+  function initSnow() {
+    var snowCanvas = document.getElementById("snow-canvas");
+    if (!snowCanvas) return;
+
+    var snowCtx = snowCanvas.getContext("2d");
+    var btnToggleSnow = document.getElementById("btn-toggle-snow");
+    var snowEnabled = true;
+    var snowflakes = [];
+    var snowAnimId = null;
+    var flakeCount = window.innerWidth < 768 ? 65 : 120;
+
+    function resizeSnowCanvas() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function createFlake(startTop) {
+      var isCrystal = Math.random() < 0.14;
+      return {
+        x: Math.random() * snowCanvas.width,
+        y: startTop ? -Math.random() * 40 : Math.random() * snowCanvas.height,
+        radius: isCrystal ? (Math.random() * 4 + 4) : (Math.random() * 3.2 + 1.1),
+        speedY: isCrystal ? (Math.random() * 0.9 + 0.55) : (Math.random() * 1.4 + 0.5),
+        driftAmp: Math.random() * 0.8 + 0.25,
+        driftSpeed: Math.random() * 0.02 + 0.008,
+        angle: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.02,
+        alpha: Math.random() * 0.55 + 0.35,
+        isCrystal: isCrystal
+      };
+    }
+
+    function drawCrystal(x, y, size, rot, alpha) {
+      snowCtx.save();
+      snowCtx.translate(x, y);
+      snowCtx.rotate(rot);
+      snowCtx.strokeStyle = "rgba(220, 245, 255, " + alpha + ")";
+      snowCtx.lineWidth = 1.2;
+      snowCtx.beginPath();
+      var arm;
+      for (arm = 0; arm < 3; arm++) {
+        var a = (arm * Math.PI) / 3;
+        var dx = Math.cos(a) * size;
+        var dy = Math.sin(a) * size;
+        snowCtx.moveTo(-dx, -dy);
+        snowCtx.lineTo(dx, dy);
+      }
+      snowCtx.stroke();
+      snowCtx.restore();
+    }
+
+    function populateSnow() {
+      snowflakes = [];
+      var i;
+      for (i = 0; i < flakeCount; i++) {
+        snowflakes.push(createFlake(false));
+      }
+    }
+
+    function animateSnow() {
+      if (!snowEnabled) return;
+
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+      var i;
+      for (i = 0; i < snowflakes.length; i++) {
+        var f = snowflakes[i];
+        f.angle += f.driftSpeed;
+        f.y += f.speedY;
+        f.x += Math.sin(f.angle) * f.driftAmp;
+        f.rot += f.rotSpeed;
+
+        if (f.y > snowCanvas.height + 15) {
+          snowflakes[i] = createFlake(true);
+          continue;
+        }
+        if (f.x > snowCanvas.width + 15) f.x = -10;
+        if (f.x < -15) f.x = snowCanvas.width + 10;
+
+        if (f.isCrystal) {
+          drawCrystal(f.x, f.y, f.radius, f.rot, f.alpha);
+        } else {
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          snowCtx.fillStyle = "rgba(235, 248, 255, " + f.alpha + ")";
+          snowCtx.fill();
+        }
+      }
+
+      snowAnimId = requestAnimationFrame(animateSnow);
+    }
+
+    resizeSnowCanvas();
+    populateSnow();
+    animateSnow();
+
+    window.addEventListener("resize", function() {
+      resizeSnowCanvas();
+    });
+
+    if (btnToggleSnow) {
+      btnToggleSnow.addEventListener("click", function() {
+        snowEnabled = !snowEnabled;
+        if (snowEnabled) {
+          btnToggleSnow.textContent = "❄️ Nieve: ON";
+          btnToggleSnow.classList.remove("snow-paused");
+          animateSnow();
+        } else {
+          btnToggleSnow.textContent = "❄️ Nieve: OFF";
+          btnToggleSnow.classList.add("snow-paused");
+          if (snowAnimId) {
+            cancelAnimationFrame(snowAnimId);
+            snowAnimId = null;
+          }
+          snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        }
+      });
+    }
   }
 
   // --- RENDERIZADO PRINCIPAL ---
@@ -212,9 +335,9 @@ function startApp() {
       
       rewardsTitle.innerHTML = '<i class="fa-solid fa-trophy" style="color: var(--neon-gold); text-shadow: 0 0 15px var(--neon-gold-glow)"></i> ¡META CONSEGUIDA: RECOMPENSAS DESBLOQUEADAS!';
       rewardsTitle.classList.add("highlight-text");
-      rewardsSubtitle.textContent = "¡Felicitaciones a toda la comunidad! Hemos alcanzado los " + TARGET_GOAL + " códigos activos. Los sorteos de las 3 Skins están habilitados.";
+      rewardsSubtitle.textContent = "¡Felicitaciones a toda la comunidad! Hemos alcanzado los " + TARGET_GOAL + " códigos activos. Los sorteos de las 2 Skins están habilitados.";
       dynamicStatusMessage.innerHTML = 
-        '<div class="highlight-text" style="font-size:1.35rem; color: var(--neon-gold); font-family: var(--font-gaming); display: inline-block;">🏆 ¡SORTEO DE LAS 3 SKINS DESBLOQUEADO CON ÉXITO! 🏆</div>';
+        '<div class="highlight-text" style="font-size:1.35rem; color: var(--neon-gold); font-family: var(--font-gaming); display: inline-block;">🏆 ¡SORTEO DE LAS 2 SKINS DESBLOQUEADO CON ÉXITO! 🏆</div>';
       
       startConfetti();
     } else {
@@ -232,7 +355,7 @@ function startApp() {
         }
       });
       
-      rewardsTitle.innerHTML = '<i class="fa-solid fa-lock"></i> Recompensas Bloqueadas';
+      rewardsTitle.innerHTML = '<i class="fa-solid fa-lock"></i> Sorpresas Bloqueadas';
       rewardsTitle.classList.remove("highlight-text");
       rewardsSubtitle.textContent = "Al alcanzar los " + TARGET_GOAL + " códigos activos, desbloquearemos los siguientes premios:";
       
@@ -393,11 +516,11 @@ function startApp() {
       ctxWheel.arc(cx, cy, radius, angle, angle + arc);
       ctxWheel.closePath();
 
-      // Alternar fondos oscuros desaturados (Verde azulado apagado / Amatista apagado)
-      ctxWheel.fillStyle = isEven ? "#162829" : "#231a29";
+      // Alternar fondos oscuros navideños (Pino oscuro / Burdeos navideño suave)
+      ctxWheel.fillStyle = isEven ? "#132922" : "#2c1622";
       ctxWheel.fill();
 
-      // 2. Dibujar bordes del sector (Tonos más suaves)
+      // 2. Dibujar bordes del sector (Tonos navideños suaves)
       ctxWheel.beginPath();
       ctxWheel.moveTo(cx, cy);
       ctxWheel.lineTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
@@ -405,14 +528,14 @@ function startApp() {
       ctxWheel.lineTo(cx, cy);
       ctxWheel.closePath();
 
-      ctxWheel.strokeStyle = isEven ? "#4d9093" : "#8f7ea6"; // Teal apagado o Amatista desaturado
+      ctxWheel.strokeStyle = isEven ? "#3ea879" : "#b85c75"; // Verde pino o Rojo navideño suave
       ctxWheel.lineWidth = 2;
       ctxWheel.stroke();
 
       // 3. Dibujar borde circular exterior (suave)
       ctxWheel.beginPath();
       ctxWheel.arc(cx, cy, radius, angle, angle + arc);
-      ctxWheel.strokeStyle = isEven ? "#4d9093" : "#8f7ea6";
+      ctxWheel.strokeStyle = isEven ? "#3ea879" : "#b85c75";
       ctxWheel.lineWidth = 4;
       ctxWheel.stroke();
 
@@ -421,13 +544,13 @@ function startApp() {
       ctxWheel.translate(cx, cy);
       ctxWheel.rotate(angle + arc / 2);
 
-      ctxWheel.fillStyle = "#e0e0e0"; // Texto ligeramente grisáceo / desaturado para reducir fatiga visual
+      ctxWheel.fillStyle = "#e8f0f2"; // Texto claro legible sobre fondo oscuro
       ctxWheel.font = numSectors > 30 ? "bold 11px 'Rajdhani'" : numSectors > 20 ? "bold 13px 'Rajdhani'" : "bold 15px 'Rajdhani'";
       ctxWheel.textAlign = "right";
       ctxWheel.textBaseline = "middle";
 
       // Sombra suave desaturada
-      ctxWheel.shadowColor = isEven ? "rgba(77, 144, 147, 0.6)" : "rgba(143, 126, 166, 0.6)";
+      ctxWheel.shadowColor = isEven ? "rgba(62, 168, 121, 0.55)" : "rgba(184, 92, 117, 0.55)";
       ctxWheel.shadowBlur = 4;
 
       var name = activeParticipants[i].nombre;
@@ -553,7 +676,7 @@ function startApp() {
     if (!winner) return;
     assignedWinners.push(winner);
 
-    var slotNum = ((assignedWinners.length - 1) % 3) + 1;
+    var slotNum = ((assignedWinners.length - 1) % 2) + 1;
 
     var card = document.getElementById("reward-card-" + slotNum);
     var badge = document.getElementById("reward-badge-" + slotNum);
@@ -596,7 +719,9 @@ function startApp() {
     if (btnReset) btnReset.style.display = "none";
 
     var i;
-    for (i = 1; i <= 3; i++) {
+    var iconos = ["🎁 ", "🎄 "];
+    var nombresOrd = ["primera", "segunda"];
+    for (i = 1; i <= 2; i++) {
       var card = document.getElementById("reward-card-" + i);
       var badge = document.getElementById("reward-badge-" + i);
       var icon = document.getElementById("reward-icon-" + i);
@@ -604,12 +729,9 @@ function startApp() {
       var desc = document.getElementById("reward-desc-" + i);
 
       if (card) card.classList.remove("assigned-winner-card");
-      if (badge) badge.textContent = "Skin Especial " + i;
+      if (badge) badge.textContent = iconos[i - 1] + "Skin Especial " + i;
       if (icon) icon.className = "fa-solid fa-gift gift-icon";
-      if (title) {
-        var nombresOrd = ["primera", "segunda", "tercera"];
-        title.textContent = "Sorteo de la " + nombresOrd[i - 1] + " skin";
-      }
+      if (title) title.textContent = "Sorteo de la " + nombresOrd[i - 1] + " skin";
       if (desc) desc.textContent = "Se desbloquea al alcanzar los " + TARGET_GOAL + " usuarios activos.";
     }
   }
