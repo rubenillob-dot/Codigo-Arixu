@@ -31,8 +31,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Dharma86",
-    estado: "activo",
-    url_captura: "Capturas/Dharma86.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Erick",
@@ -51,8 +51,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Ferdinang",
-    estado: "activo",
-    url_captura: "Capturas/Ferdinang.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Fernandinho",
@@ -67,7 +67,7 @@ const usuariosNexo = [
   {
     nombre: "G4Palau",
     estado: "activo",
-    url_captura: "Capturas/G4Palau.webp"
+    url_captura: "Capturas/G4palau.webp"
   },
   {
     nombre: "Gordi",
@@ -126,13 +126,13 @@ const usuariosNexo = [
   },
   {
     nombre: "ivanft84",
-    estado: "activo",
-    url_captura: "Capturas/Ivanft84.mp4"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Ivanrs99",
-    estado: "activo",
-    url_captura: "Capturas/Ivanrs99.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Jaratos",
@@ -146,8 +146,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Juandi",
-    estado: "activo",
-    url_captura: "Capturas/Juandi.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "L Λ U R Λ ツ",
@@ -186,8 +186,8 @@ const usuariosNexo = [
   },
   {
     nombre: "LivingBenidorm",
-    estado: "activo",
-    url_captura: "Capturas/LivingBenidorm.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Lobito",
@@ -231,8 +231,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Luisico",
-    estado: "activo",
-    url_captura: "Capturas/Luisico.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Lusanito121212",
@@ -517,7 +517,7 @@ const usuariosNexo = [
   {
     nombre: "rubenillo",
     estado: "activo",
-    url_captura: "Capturas/Rubenillo.mkv"
+    url_captura: "Capturas/Rubenillo.jpg"
   },
   {
     nombre: "Ryaaan",
@@ -567,7 +567,7 @@ const usuariosNexo = [
   {
     nombre: "Sito",
     estado: "activo",
-    url_captura: "Capturas/Sito.jpg"
+    url_captura: "Capturas/Sito.webp"
   },
   {
     nombre: "Sneax",
@@ -747,7 +747,7 @@ const usuariosNexo = [
   {
     nombre: "laabluue",
     estado: "activo",
-    url_captura: "Capturas/Laabluue.webp"
+    url_captura: "Capturas/laabluue.webp"
   },
   {
     nombre: "Emanuel",
@@ -766,8 +766,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Neus",
-    estado: "activo",
-    url_captura: "Capturas/Neus.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Jesulito",
@@ -886,8 +886,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Noopo",
-    estado: "activo",
-    url_captura: "Capturas/Noopo.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Fernis",
@@ -1001,8 +1001,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Jelpro24",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Jelpro24.webp"
   },
   {
     nombre: "juanchi",
@@ -1011,8 +1011,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Gatotobi",
-    estado: "activo",
-    url_captura: "Capturas/Gatotobi.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "SDMR33",
@@ -1026,8 +1026,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Kiques96",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Kiques96.webp"
   },
   {
     nombre: "Bailen82",
@@ -1041,13 +1041,13 @@ const usuariosNexo = [
   },
   {
     nombre: "Mrflips",
-    estado: "activo",
-    url_captura: "Capturas/Mrflips.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Blanca",
-    estado: "activo",
-    url_captura: "Capturas/Blanca.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Sleeazzy",
@@ -1061,8 +1061,8 @@ const usuariosNexo = [
   },
   {
     nombre: "leonsantana1",
-    estado: "activo",
-    url_captura: "Capturas/LeonSantana1.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Jordi",
@@ -1081,33 +1081,33 @@ const usuariosNexo = [
   },
   {
     nombre: "Jelpro",
-    estado: "activo",
-    url_captura: "Capturas/Jelpro.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "SantiG",
-    estado: "activo",
-    url_captura: "Capturas/SantiG.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "ChrisTinoco",
-    estado: "activo",
-    url_captura: "Capturas/ChrisTinoco.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Sophi",
-    estado: "activo",
-    url_captura: "Capturas/Sophi.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Diosgot93",
     estado: "activo",
-    url_captura: "Capturas/Diosgot93.webp"
+    url_captura: "Capturas/diosgot93.webp"
   },
   {
     nombre: "omar52785",
-    estado: "activo",
-    url_captura: "Capturas/omar52785.mov"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "AdriSandok",
@@ -1116,67 +1116,107 @@ const usuariosNexo = [
   },
   {
     nombre: "Ikerspartan117",
-    estado: "activo",
-    url_captura: "Capturas/Ikerspartan117.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Oskar555",
-    estado: "activo",
-    url_captura: "Capturas/Oskar555.mov"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Sleaazzy",
-    estado: "activo",
-    url_captura: "Capturas/Sleaazzy.jpg"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "DanielaRodbau",
-    estado: "activo",
-    url_captura: "Capturas/DanielaRodbau.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "KiritoKayu",
-    estado: "activo",
-    url_captura: "Capturas/KiritoKayu.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Taylor",
-    estado: "activo",
-    url_captura: "Capturas/Taylor.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "carlillos7028",
-    estado: "activo",
-    url_captura: "Capturas/carlillos7028.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Kobain16",
-    estado: "activo",
-    url_captura: "Capturas/Kobain16.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "luppear",
     estado: "activo",
-    url_captura: "Capturas/luppear.webp"
+    url_captura: "Capturas/LuppeAr.webp"
   },
   {
     nombre: "Wandita",
-    estado: "activo",
-    url_captura: "Capturas/Wandita.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "Shadow8a",
-    estado: "activo",
-    url_captura: "Capturas/Shadow8a.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "KidMauj",
-    estado: "activo",
-    url_captura: "Capturas/KidMauj.webp"
+    estado: "suspendido",
+    url_captura: ""
   },
   {
     nombre: "JulianKrdenas",
+    estado: "suspendido",
+    url_captura: ""
+  },
+  {
+    nombre: "elOmar261120",
     estado: "activo",
-    url_captura: "Capturas/JulianKrdenas.webp"
+    url_captura: "Capturas/elOmar261120.webp"
+  },
+  {
+    nombre: "DaviddCortinaa",
+    estado: "activo",
+    url_captura: "Capturas/DaviddCortinaa.webp"
+  },
+  {
+    nombre: "Danielfx1",
+    estado: "activo",
+    url_captura: "Capturas/Danielfx1.webp"
+  },
+  {
+    nombre: "Tonyyb",
+    estado: "activo",
+    url_captura: "Capturas/Tonyyb.webp"
+  },
+  {
+    nombre: "Jerryzzz",
+    estado: "activo",
+    url_captura: "Capturas/Jerryzzz.webp"
+  },
+  {
+    nombre: "Rodiebar",
+    estado: "activo",
+    url_captura: "Capturas/Rodiebar.webp"
+  },
+  {
+    nombre: "Julian Krdenas",
+    estado: "activo",
+    url_captura: "Capturas/Julian Krdenas.webp"
+  },
+  {
+    nombre: "Chuyita",
+    estado: "activo",
+    url_captura: "Capturas/Chuyita.webp"
   }
 ];
