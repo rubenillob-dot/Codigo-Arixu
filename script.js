@@ -121,9 +121,18 @@ function startApp() {
     });
   }
 
+  // --- MOTOR DE CONFETI EN CANVAS (INICIALIZADO ANTES DE RENDERIZAR) ---
+  var canvas = document.getElementById("confetti-canvas");
+  var ctx = canvas ? canvas.getContext("2d") : null;
+  var confettiActive = false;
+  var particles = [];
+  var particleCount = 140;
+  var colors = ["#00f0ff", "#9d4edd", "#ffd700", "#ff007f", "#00ff88", "#ffffff"];
+  var animationFrameId = null;
+
   // --- INICIALIZACIÓN ---
-  initApp();
   initSnow();
+  initApp();
 
   function initApp() {
     renderApp();
@@ -139,7 +148,7 @@ function startApp() {
     var snowEnabled = true;
     var snowflakes = [];
     var snowAnimId = null;
-    var flakeCount = window.innerWidth < 768 ? 65 : 120;
+    var flakeCount = window.innerWidth < 768 ? 95 : 180;
 
     function resizeSnowCanvas() {
       snowCanvas.width = window.innerWidth;
@@ -147,18 +156,19 @@ function startApp() {
     }
 
     function createFlake(startTop) {
-      var isCrystal = Math.random() < 0.14;
+      var isCrystal = Math.random() < 0.22;
+      var depth = Math.random(); // 0 (lejano) a 1 (cercano)
       return {
         x: Math.random() * snowCanvas.width,
-        y: startTop ? -Math.random() * 40 : Math.random() * snowCanvas.height,
-        radius: isCrystal ? (Math.random() * 4 + 4) : (Math.random() * 3.2 + 1.1),
-        speedY: isCrystal ? (Math.random() * 0.9 + 0.55) : (Math.random() * 1.4 + 0.5),
-        driftAmp: Math.random() * 0.8 + 0.25,
-        driftSpeed: Math.random() * 0.02 + 0.008,
+        y: startTop ? -Math.random() * 40 - 10 : Math.random() * snowCanvas.height,
+        radius: isCrystal ? (4.5 + depth * 5) : (1.8 + depth * 3.8),
+        speedY: 0.7 + depth * 1.9,
+        driftAmp: 0.35 + depth * 0.9,
+        driftSpeed: 0.01 + Math.random() * 0.018,
         angle: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.02,
-        alpha: Math.random() * 0.55 + 0.35,
+        rotSpeed: (Math.random() - 0.5) * 0.025,
+        alpha: 0.55 + depth * 0.43,
         isCrystal: isCrystal
       };
     }
@@ -167,8 +177,10 @@ function startApp() {
       snowCtx.save();
       snowCtx.translate(x, y);
       snowCtx.rotate(rot);
-      snowCtx.strokeStyle = "rgba(220, 245, 255, " + alpha + ")";
-      snowCtx.lineWidth = 1.2;
+      snowCtx.strokeStyle = "rgba(255, 255, 255, " + alpha + ")";
+      snowCtx.shadowColor = "rgba(200, 240, 255, 0.85)";
+      snowCtx.shadowBlur = 6;
+      snowCtx.lineWidth = 1.5;
       snowCtx.beginPath();
       var arm;
       for (arm = 0; arm < 3; arm++) {
@@ -177,6 +189,21 @@ function startApp() {
         var dy = Math.sin(a) * size;
         snowCtx.moveTo(-dx, -dy);
         snowCtx.lineTo(dx, dy);
+
+        // Ramitas en ambos extremos del cristal
+        var bx = Math.cos(a) * (size * 0.62);
+        var by = Math.sin(a) * (size * 0.62);
+        var bLen = size * 0.32;
+        var a1 = a + Math.PI / 4;
+        var a2 = a - Math.PI / 4;
+        snowCtx.moveTo(bx, by);
+        snowCtx.lineTo(bx + Math.cos(a1) * bLen, by + Math.sin(a1) * bLen);
+        snowCtx.moveTo(bx, by);
+        snowCtx.lineTo(bx + Math.cos(a2) * bLen, by + Math.sin(a2) * bLen);
+        snowCtx.moveTo(-bx, -by);
+        snowCtx.lineTo(-bx - Math.cos(a1) * bLen, -by - Math.sin(a1) * bLen);
+        snowCtx.moveTo(-bx, -by);
+        snowCtx.lineTo(-bx - Math.cos(a2) * bLen, -by - Math.sin(a2) * bLen);
       }
       snowCtx.stroke();
       snowCtx.restore();
@@ -213,10 +240,14 @@ function startApp() {
         if (f.isCrystal) {
           drawCrystal(f.x, f.y, f.radius, f.rot, f.alpha);
         } else {
+          snowCtx.save();
           snowCtx.beginPath();
           snowCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-          snowCtx.fillStyle = "rgba(235, 248, 255, " + f.alpha + ")";
+          snowCtx.fillStyle = "rgba(255, 255, 255, " + f.alpha + ")";
+          snowCtx.shadowColor = "rgba(210, 240, 255, 0.8)";
+          snowCtx.shadowBlur = f.radius * 2;
           snowCtx.fill();
+          snowCtx.restore();
         }
       }
 
@@ -284,8 +315,8 @@ function startApp() {
     // 6. Estado de las Recompensas
     updateRewards(activeCount);
     
-    // 7. Renderizar Ruleta de la Suerte
-    renderRuleta(activeUsers);
+    // 7. Renderizar Ruleta de la Suerte (vacía por defecto hasta cargar nombres)
+    renderRuleta([]);
   }
 
   // --- GENERACIÓN DE TARJETA ---
@@ -366,16 +397,8 @@ function startApp() {
     }
   }
 
-  // --- MOTOR DE CONFETI EN CANVAS ---
-  var canvas = document.getElementById("confetti-canvas");
-  var ctx = canvas.getContext("2d");
-  var confettiActive = false;
-  var particles = [];
-  var particleCount = 140;
-  var colors = ["#00f0ff", "#9d4edd", "#ffd700", "#ff007f", "#00ff88", "#ffffff"];
-  var animationFrameId = null;
-
   function resizeCanvas() {
+    if (!canvas) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
