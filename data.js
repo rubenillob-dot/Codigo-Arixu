@@ -1218,5 +1218,10 @@ const usuariosNexo = [
     nombre: "Chuyita",
     estado: "activo",
     url_captura: "Capturas/Chuyita.webp"
+  },
+  {
+    nombre: "Raquelurg",
+    estado: "activo",
+    url_captura: "Capturas/Raquelurg.webp"
   }
 ];
