@@ -1046,8 +1046,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Blanca",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Blanca.webp"
   },
   {
     nombre: "Sleeazzy",
@@ -1136,8 +1136,8 @@ const usuariosNexo = [
   },
   {
     nombre: "KiritoKayu",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Kiritokayu.webp"
   },
   {
     nombre: "Taylor",
@@ -1223,5 +1223,10 @@ const usuariosNexo = [
     nombre: "Raquelurg",
     estado: "activo",
     url_captura: "Capturas/Raquelurg.webp"
+  },
+  {
+    nombre: "Sleezzy",
+    estado: "activo",
+    url_captura: "Capturas/Sleezzy.webp"
   }
 ];
