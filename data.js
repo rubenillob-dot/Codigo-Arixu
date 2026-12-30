@@ -131,8 +131,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Ivanrs99",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Ivanrs99.webp"
   },
   {
     nombre: "Jaratos",
