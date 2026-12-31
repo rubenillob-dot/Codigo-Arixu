@@ -1753,51 +1753,8 @@ body {
 }
 
 /* ==========================================================================
-   DECORACIÓN NAVIDEÑA GAMER (NIEVE, LUCES, ESCARCHA Y ADORNOS)
+   DECORACIÓN FESTIVA GAMER (LUCES Y ADORNOS)
    ========================================================================== */
-
-/* Canvas de Nieve */
-#snow-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9998;
-}
-
-/* Botón flotante para activar/pausar nieve */
-.xmas-snow-toggle {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 10000;
-  font-family: var(--font-gaming);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #e8f8ff;
-  background: rgba(18, 28, 48, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.55);
-  border-radius: 999px;
-  padding: 9px 16px;
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.5);
-  transition: var(--transition-fast);
-}
-
-.xmas-snow-toggle:hover {
-  transform: translateY(-2px);
-  border-color: #ffffff;
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.55);
-}
-
-.xmas-snow-toggle.snow-paused {
-  opacity: 0.65;
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: none;
-}
 
 /* Guirnalda Superior de Luces Navideñas */
 .xmas-lights-bar {
@@ -1892,50 +1849,7 @@ body {
   100% { opacity: 0.38; filter: brightness(0.68); transform: scale(0.94); }
 }
 
-/* Trineo de Santa cruzando el cielo */
-.xmas-sleigh-track {
-  position: fixed;
-  top: 52px;
-  left: 0;
-  width: 100%;
-  height: 40px;
-  pointer-events: none;
-  z-index: 2;
-  overflow: hidden;
-}
-
-.xmas-sleigh {
-  position: absolute;
-  left: -260px;
-  font-size: 1.55rem;
-  opacity: 0.75;
-  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.65));
-  white-space: nowrap;
-  animation: sleighFly 26s linear infinite;
-}
-
-@keyframes sleighFly {
-  0% {
-    transform: translateX(0) translateY(6px);
-    opacity: 0;
-  }
-  6% {
-    opacity: 0.8;
-  }
-  50% {
-    transform: translateX(55vw) translateY(-8px);
-    opacity: 0.85;
-  }
-  94% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateX(calc(100vw + 320px)) translateY(4px);
-    opacity: 0;
-  }
-}
-
-/* Badges y Gorro de Papá Noel en el Hero */
+/* Badges en el Hero */
 .brand-badges-row {
   display: flex;
   align-items: center;
@@ -1974,23 +1888,6 @@ body {
   display: inline-block;
 }
 
-.santa-hat-svg {
-  position: absolute;
-  top: -32px;
-  right: -18px;
-  width: 54px;
-  height: 44px;
-  transform: rotate(16deg);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
-  pointer-events: none;
-  animation: hatBob 3.2s ease-in-out infinite alternate;
-}
-
-@keyframes hatBob {
-  0% { transform: rotate(14deg) translateY(0); }
-  100% { transform: rotate(20deg) translateY(-3px); }
-}
-
 /* Símbolos flotantes navideños extra */
 .sym-tree {
   top: 18%;
@@ -2004,26 +1901,6 @@ body {
   right: 10%;
   animation: floatSymbol 6.5s ease-in-out infinite alternate-reverse;
   filter: drop-shadow(0 0 15px rgba(255, 51, 85, 0.5));
-}
-
-.sym-snowflake {
-  top: 42%;
-  left: 6%;
-  animation: spinFloatSnow 11s linear infinite;
-  filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.7));
-}
-
-.sym-snowman {
-  bottom: 18%;
-  left: 20%;
-  animation: floatSymbol 8.5s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.55));
-}
-
-@keyframes spinFloatSnow {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(180deg); }
-  100% { transform: translateY(0px) rotate(360deg); }
 }
 
 .xmas-btn-primary {
@@ -2090,7 +1967,7 @@ body {
 
 /* Detalle en tarjetas de regalo */
 .xmas-gift-card::after {
-  content: '❄️';
+  content: '✨';
   position: absolute;
   bottom: 12px;
   right: 14px;
@@ -2114,24 +1991,9 @@ body {
     display: none;
   }
 
-  .santa-hat-svg {
-    width: 40px;
-    height: 34px;
-    top: -24px;
-    right: -12px;
-  }
-
   .sym-tree,
-  .sym-gift,
-  .sym-snowman {
+  .sym-gift {
     display: none;
-  }
-
-  .xmas-snow-toggle {
-    bottom: 14px;
-    right: 14px;
-    padding: 7px 12px;
-    font-size: 0.72rem;
   }
 }
 
