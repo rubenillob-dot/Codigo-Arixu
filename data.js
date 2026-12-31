@@ -886,8 +886,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Noopo",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Noopo.webp"
   },
   {
     nombre: "Fernis",
@@ -951,8 +951,8 @@ const usuariosNexo = [
   },
   {
     nombre: "Rodricadi2",
-    estado: "suspendido",
-    url_captura: ""
+    estado: "activo",
+    url_captura: "Capturas/Rodricadi2.webp"
   },
   {
     nombre: "aaron037532",
